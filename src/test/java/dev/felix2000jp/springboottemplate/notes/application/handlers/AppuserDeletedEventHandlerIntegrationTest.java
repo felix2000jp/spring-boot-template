@@ -1,12 +1,13 @@
 package dev.felix2000jp.springboottemplate.notes.application.handlers;
 
-import dev.felix2000jp.springboottemplate.system.configurations.TestcontainersConfiguration;
 import dev.felix2000jp.springboottemplate.appusers.domain.events.AppuserDeletedEvent;
 import dev.felix2000jp.springboottemplate.notes.domain.Note;
 import dev.felix2000jp.springboottemplate.notes.domain.NoteRepository;
 import dev.felix2000jp.springboottemplate.notes.domain.valueobjects.Content;
 import dev.felix2000jp.springboottemplate.notes.domain.valueobjects.NoteId;
 import dev.felix2000jp.springboottemplate.notes.domain.valueobjects.Title;
+import dev.felix2000jp.springboottemplate.system.configurations.TestcontainersConfiguration;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Import;
@@ -27,6 +28,11 @@ class AppuserDeletedEventHandlerIntegrationTest {
     private NoteRepository noteRepository;
     @Autowired
     private EventPublicationRegistry registry;
+
+    @AfterEach
+    void cleanUp() {
+        noteRepository.deleteAll();
+    }
 
     @Test
     void on_given_event_then_delete_all_notes_with_appuser_id_value(Scenario scenario) {

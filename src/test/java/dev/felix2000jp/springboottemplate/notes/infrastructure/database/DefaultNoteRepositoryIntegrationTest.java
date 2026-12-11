@@ -1,10 +1,10 @@
 package dev.felix2000jp.springboottemplate.notes.infrastructure.database;
 
-import dev.felix2000jp.springboottemplate.system.configurations.TestcontainersConfiguration;
 import dev.felix2000jp.springboottemplate.notes.domain.Note;
 import dev.felix2000jp.springboottemplate.notes.domain.valueobjects.Content;
 import dev.felix2000jp.springboottemplate.notes.domain.valueobjects.NoteId;
 import dev.felix2000jp.springboottemplate.notes.domain.valueobjects.Title;
+import dev.felix2000jp.springboottemplate.system.configurations.TestcontainersConfiguration;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,8 +26,6 @@ class DefaultNoteRepositoryIntegrationTest {
 
     @BeforeEach
     void setUp() {
-        noteRepository.deleteAll();
-
         note = Note.from(
                 new NoteId(UUID.randomUUID(), UUID.randomUUID()),
                 new Title("title"),
