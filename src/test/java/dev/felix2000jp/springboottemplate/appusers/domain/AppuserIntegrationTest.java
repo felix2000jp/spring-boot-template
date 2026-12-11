@@ -1,10 +1,11 @@
 package dev.felix2000jp.springboottemplate.appusers.domain;
 
-import dev.felix2000jp.springboottemplate.system.configurations.TestcontainersConfiguration;
 import dev.felix2000jp.springboottemplate.appusers.domain.events.AppuserDeletedEvent;
 import dev.felix2000jp.springboottemplate.appusers.domain.valueobjects.AppuserId;
 import dev.felix2000jp.springboottemplate.appusers.domain.valueobjects.Password;
 import dev.felix2000jp.springboottemplate.appusers.domain.valueobjects.Username;
+import dev.felix2000jp.springboottemplate.system.configurations.TestcontainersConfiguration;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Import;
@@ -21,6 +22,11 @@ class AppuserIntegrationTest {
 
     @Autowired
     AppuserRepository appuserRepository;
+
+    @AfterEach
+    void cleanUp() {
+        appuserRepository.deleteAll();
+    }
 
     @Test
     void delete_given_transaction_then_publish_appuser_deleted_event(Scenario scenario) {
