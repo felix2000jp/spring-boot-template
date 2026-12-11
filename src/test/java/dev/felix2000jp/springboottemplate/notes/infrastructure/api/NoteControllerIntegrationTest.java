@@ -1,6 +1,5 @@
 package dev.felix2000jp.springboottemplate.notes.infrastructure.api;
 
-import dev.felix2000jp.springboottemplate.system.configurations.TestcontainersConfiguration;
 import dev.felix2000jp.springboottemplate.notes.application.dtos.CreateNoteDto;
 import dev.felix2000jp.springboottemplate.notes.application.dtos.NoteDto;
 import dev.felix2000jp.springboottemplate.notes.application.dtos.NoteListDto;
@@ -10,8 +9,10 @@ import dev.felix2000jp.springboottemplate.notes.domain.NoteRepository;
 import dev.felix2000jp.springboottemplate.notes.domain.valueobjects.Content;
 import dev.felix2000jp.springboottemplate.notes.domain.valueobjects.NoteId;
 import dev.felix2000jp.springboottemplate.notes.domain.valueobjects.Title;
+import dev.felix2000jp.springboottemplate.system.configurations.TestcontainersConfiguration;
 import dev.felix2000jp.springboottemplate.system.security.SecurityScope;
 import dev.felix2000jp.springboottemplate.system.security.SecurityService;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -43,8 +44,6 @@ class NoteControllerIntegrationTest {
 
     @BeforeEach
     void setUp() {
-        noteRepository.deleteAll();
-
         note = Note.from(
                 new NoteId(UUID.randomUUID(), UUID.randomUUID()),
                 new Title("title"),
@@ -57,6 +56,11 @@ class NoteControllerIntegrationTest {
                 "username",
                 List.of(SecurityScope.MEMBER)
         );
+    }
+
+    @AfterEach
+    void cleanUp() {
+        noteRepository.deleteAll();
     }
 
     @Test

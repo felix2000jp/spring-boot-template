@@ -12,6 +12,7 @@ import dev.felix2000jp.springboottemplate.appusers.domain.valueobjects.Password;
 import dev.felix2000jp.springboottemplate.appusers.domain.valueobjects.Username;
 import dev.felix2000jp.springboottemplate.system.security.SecurityScope;
 import dev.felix2000jp.springboottemplate.system.security.SecurityService;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -43,8 +44,6 @@ class AppuserControllerIntegrationTest {
 
     @BeforeEach
     void setUp() {
-        appuserRepository.deleteAll();
-
         appuser = Appuser.from(
                 new AppuserId(UUID.randomUUID()),
                 new Username("username"),
@@ -60,6 +59,12 @@ class AppuserControllerIntegrationTest {
                 List.of(SecurityScope.MEMBER)
         );
     }
+
+    @AfterEach
+    void cleanUp() {
+        appuserRepository.deleteAll();
+    }
+
 
     @Test
     void get_then_return_appuser() {
