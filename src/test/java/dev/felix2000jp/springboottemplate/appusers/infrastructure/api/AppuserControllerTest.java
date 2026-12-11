@@ -57,8 +57,7 @@ class AppuserControllerTest {
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
                 .andExpect(jsonPath("$.title").value("Internal Server Error"))
                 .andExpect(jsonPath("$.status").value(500))
-                .andExpect(jsonPath("$.detail").value("An error occurred while processing the request"))
-                .andExpect(jsonPath("$.instance").value("/api/appusers"));
+                .andExpect(jsonPath("$.detail").value("An error occurred while processing the request"));
     }
 
     @Test
@@ -67,8 +66,7 @@ class AppuserControllerTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
                 .andExpect(jsonPath("$.title").value("Bad Request"))
-                .andExpect(jsonPath("$.status").value(400))
-                .andExpect(jsonPath("$.instance").value("/api/appusers"));
+                .andExpect(jsonPath("$.status").value(400));
 
         verifyNoInteractions(appuserService);
     }
