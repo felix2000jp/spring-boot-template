@@ -1,10 +1,11 @@
 package dev.felix2000jp.springboottemplate.appusers.infrastructure.database;
 
-import dev.felix2000jp.springboottemplate.system.configurations.TestcontainersConfiguration;
 import dev.felix2000jp.springboottemplate.appusers.domain.Appuser;
 import dev.felix2000jp.springboottemplate.appusers.domain.valueobjects.AppuserId;
 import dev.felix2000jp.springboottemplate.appusers.domain.valueobjects.Password;
 import dev.felix2000jp.springboottemplate.appusers.domain.valueobjects.Username;
+import dev.felix2000jp.springboottemplate.system.configurations.TestcontainersConfiguration;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,7 +33,6 @@ class DefaultAppuserRepositoryIntegrationTest {
                 new Password("password")
         );
 
-        appuserRepository.deleteAll();
         appuserRepository.save(appuser);
     }
 
@@ -106,8 +106,8 @@ class DefaultAppuserRepositoryIntegrationTest {
     void save_given_appuser_then_save_appuser() {
         var appuserToCreate = Appuser.from(
                 new AppuserId(UUID.randomUUID()),
-                new Username("username"),
-                new Password("password")
+                new Username("new-username"),
+                new Password("new-password")
         );
 
         appuserRepository.save(appuserToCreate);
