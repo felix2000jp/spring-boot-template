@@ -146,14 +146,8 @@ with:
 docker compose up -d
 ```
 
-The configured OTLP/HTTP endpoints use `http://localhost:4318` with separate paths for each signal. To use another
-collector, override the following settings:
-
-| Signal  | Environment variable                                    | Local endpoint                     |
-|---------|---------------------------------------------------------|------------------------------------|
-| Traces  | `MANAGEMENT_OPENTELEMETRY_TRACING_EXPORT_OTLP_ENDPOINT` | `http://localhost:4318/v1/traces`  |
-| Logs    | `MANAGEMENT_OPENTELEMETRY_LOGGING_EXPORT_OTLP_ENDPOINT` | `http://localhost:4318/v1/logs`    |
-| Metrics | `MANAGEMENT_OTLP_METRICS_EXPORT_URL`                    | `http://localhost:4318/v1/metrics` |
+The shared OTLP/HTTP collector endpoint defaults to `http://localhost:4318`. Spring Boot appends `/v1/traces`,
+`/v1/logs`, or `/v1/metrics` for each signal. To use another collector, set `MANAGEMENT_OPENTELEMETRY_OTLP_ENDPOINT`.
 
 Telemetry export is disabled by default, so tests and local runs do not require the Grafana stack. Console logging
 remains enabled. With the Grafana stack running, start the application with all three exports enabled:
