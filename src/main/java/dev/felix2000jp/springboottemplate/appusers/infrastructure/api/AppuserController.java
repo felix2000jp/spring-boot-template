@@ -13,13 +13,11 @@ import jakarta.validation.Valid;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
 
 @Tag(name = "Appusers", description = "Manage the current app user and authentication token.")
-@Validated
 @RestController
 @RequestMapping("/api/appusers")
 class AppuserController {
