@@ -67,10 +67,17 @@ public class SecurityService {
 
         if (principal instanceof Jwt jwt) {
             var idClaim = jwt.getClaimAsString(ID_CLAIM_NAME);
-            var id = UUID.fromString(idClaim);
+            if (idClaim == null) {
+                throw new AccessDeniedException("Missing id claim on JWT token");
+            }
 
-            var scopeClaims = jwt.getClaimAsString(SCOPE_CLAIM_NAME).split(" ");
-            var scopes = Arrays.stream(scopeClaims).map(SecurityScope::valueOf).collect(Collectors.toSet());
+            var scopeClaim = jwt.getClaimAsString(SCOPE_CLAIM_NAME);
+            if (scopeClaim == null) {
+                throw new AccessDeniedException("Missing scope claim on JWT token");
+            }
+
+            var id = UUID.fromString(idClaim);
+            var scopes = Arrays.stream(scopeClaim.split(" ")).map(SecurityScope::valueOf).collect(Collectors.toSet());
 
             return new SecurityUser(id, jwt.getSubject(), "not available", scopes);
         }
